@@ -1,0 +1,54 @@
+name: Publish SideStore assets
+on:
+  push:
+    branches: [main]
+    paths: [source.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: phaseflow-release
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validate the feed against the IPA
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, plistlib, re, zipfile
+          src = json.load(open("source.json"))
+          app = src["apps"][0]
+          rec = app["versions"][0]
+          version = rec["version"]
+          assert re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version)
+          tag = version if version == "1.0.0" else "v" + version
+          url = "https://github.com/" + os.environ["GITHUB_REPOSITORY"] + "/releases"
+          assert src["sourceURL"] == url + "/latest/download/source.json"
+          assert app["downloadURL"] == rec["downloadURL"] == url + "/download/" + tag + "/Phaseflow.ipa"
+          ipa = pathlib.Path(f"Phaseflow-{version}.ipa")
+          assert ipa.stat().st_size == rec["size"] == app["size"]
+          with zipfile.ZipFile(ipa) as z:
+              assert z.testzip() is None
+              info = plistlib.loads(z.read("Payload/Phaseflow.app/Info.plist"))
+              assert info["CFBundleShortVersionString"] == version == app["version"]
+              assert info["CFBundleIdentifier"] == app["bundleIdentifier"]
+              assert info["CFBundleVersion"] == rec["buildVersion"] == rec["buildNumber"]
+              assert info["MinimumOSVersion"] == rec["minOSVersion"]
+          ipa.rename("Phaseflow.ipa")
+          with open(os.environ["GITHUB_ENV"],"a") as f:
+              print(f"TAG={tag}\nVERSION={version}", file=f)
+          pathlib.Path("notes.md").write_text(rec["localizedDescription"]+"\n\n**SideStore source**\n\n"+src["sourceURL"]+"\n\nFor a manual install, download the unsigned **Phaseflow.ipa** under Assets. Requires iOS 17 or later.")
+          PY
+      - name: Attach the IPA and feed to GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" Phaseflow.ipa source.json
+            gh release edit "$TAG" --notes-file notes.md --latest
+          else
+            gh release create "$TAG" Phaseflow.ipa source.json --target "$GITHUB_SHA" --latest --title "Phaseflow $VERSION" --notes-file notes.md
+          fi

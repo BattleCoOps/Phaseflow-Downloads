@@ -1,43 +1,41 @@
 {
   "name": "Phaseflow",
   "identifier": "com.battlecoops.phaseflow.source",
+  "sourceURL": "https://github.com/BattleCoOps/Phaseflow-Downloads/releases/latest/download/source.json",
   "subtitle": "Offline music for iPhone",
   "description": "Phaseflow releases from BattleCoOps.",
-  "website": "https://github.com/BattleCoOps/Phaseflow-Downloads",
-  "sourceURL": "https://raw.githubusercontent.com/BattleCoOps/Phaseflow-Downloads/main/source.json",
   "iconURL": "https://raw.githubusercontent.com/BattleCoOps/Phaseflow-Downloads/main/icon.png",
-  "tintColor": "7861EC",
+  "tintColor": "#7861EC",
   "apps": [
     {
       "name": "Phaseflow",
       "bundleIdentifier": "com.battlecoops.phaseflow",
       "developerName": "BattleCoOps",
       "subtitle": "Your music, offline",
-      "localizedDescription": "Build a personal music library from the Files app. Browse artwork, search by artist or title, organize playlists and change what plays next. Phaseflow keeps your imported audio on your iPhone. No streaming account or subscription required.",
+      "localizedDescription": "Import your own MP3, M4A, WAV and FLAC files. Search, organize playlists and listen offline on your iPhone.",
       "iconURL": "https://raw.githubusercontent.com/BattleCoOps/Phaseflow-Downloads/main/icon.png",
-      "tintColor": "7861EC",
+      "tintColor": "#7861EC",
       "category": "music",
+      "version": "1.0.0",
+      "versionDate": "2026-12-14",
+      "versionDescription": "First release with local music import, playlists, a playback queue and lock screen controls.",
+      "downloadURL": "https://github.com/BattleCoOps/Phaseflow-Downloads/releases/download/1.0.0/Phaseflow.ipa",
+      "size": 1128649,
       "versions": [
         {
           "version": "1.0.0",
-          "date": "2026-12-14T04:22:14Z",
-          "localizedDescription": "First release for iPhone. Import MP3, M4A, WAV and FLAC files, create playlists and manage your playback queue. Automatic DJ transitions are planned for a later release.",
-          "downloadURL": "https://raw.githubusercontent.com/BattleCoOps/Phaseflow-Downloads/e02d6fb727de66b3be86d6a0e0d71fda7d5443d9/Phaseflow-1.0.0.ipa",
+          "buildVersion": "4",
+          "buildNumber": "4",
+          "date": "2026-12-14T04:38:33Z",
+          "localizedDescription": "First release with local music import, playlists, a playback queue and lock screen controls.",
+          "downloadURL": "https://github.com/BattleCoOps/Phaseflow-Downloads/releases/download/1.0.0/Phaseflow.ipa",
           "size": 1128649,
-          "sha256": "c9944ab0616cd36988f9f7eba8ec818bf21f014fc5bc75e5e2f63abe66bf03f2",
           "minOSVersion": "17.0"
         }
       ],
-      "version": "1.0.0",
-      "versionDate": "2026-12-14T04:22:14Z",
-      "versionDescription": "First release for iPhone. Import MP3, M4A, WAV and FLAC files, create playlists and manage your playback queue. Automatic DJ transitions are planned for a later release.",
-      "downloadURL": "https://raw.githubusercontent.com/BattleCoOps/Phaseflow-Downloads/e02d6fb727de66b3be86d6a0e0d71fda7d5443d9/Phaseflow-1.0.0.ipa",
-      "size": 1128649,
-      "screenshotURLs": [],
-      "permissions": [],
       "appPermissions": {
         "entitlements": [],
-        "privacy": []
+        "privacy": {}
       }
     }
   ],
