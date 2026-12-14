@@ -22,7 +22,7 @@
           "version": "1.0.0",
           "date": "2026-12-14T04:22:14Z",
           "localizedDescription": "First release for iPhone. Import MP3, M4A, WAV and FLAC files, create playlists and manage your playback queue. Automatic DJ transitions are planned for a later release.",
-          "downloadURL": "https://github.com/BattleCoOps/Phaseflow-Downloads/releases/download/1.0.0/Phaseflow-1.0.0.ipa",
+          "downloadURL": "https://raw.githubusercontent.com/BattleCoOps/Phaseflow-Downloads/e02d6fb727de66b3be86d6a0e0d71fda7d5443d9/Phaseflow-1.0.0.ipa",
           "size": 1128649,
           "sha256": "c9944ab0616cd36988f9f7eba8ec818bf21f014fc5bc75e5e2f63abe66bf03f2",
           "minOSVersion": "17.0"
@@ -31,7 +31,7 @@
       "version": "1.0.0",
       "versionDate": "2026-12-14T04:22:14Z",
       "versionDescription": "First release for iPhone. Import MP3, M4A, WAV and FLAC files, create playlists and manage your playback queue. Automatic DJ transitions are planned for a later release.",
-      "downloadURL": "https://github.com/BattleCoOps/Phaseflow-Downloads/releases/download/1.0.0/Phaseflow-1.0.0.ipa",
+      "downloadURL": "https://raw.githubusercontent.com/BattleCoOps/Phaseflow-Downloads/e02d6fb727de66b3be86d6a0e0d71fda7d5443d9/Phaseflow-1.0.0.ipa",
       "size": 1128649,
       "screenshotURLs": [],
       "permissions": [],
